@@ -1,0 +1,89 @@
+package ma.ensaf.demo.repository;
+
+import com.fasterxml.jackson.annotation.JsonBackReference;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(name = "detailProduit")
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+public class DetailProduit {
+    
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    // VÉRIFIEZ BIEN CES LIGNES :
+    private String fabricant;
+    private String paysOrigine;
+    private String composition; 
+    private String dosage; 
+    private String indications; 
+
+    @OneToOne(mappedBy = "detailProduit")
+    @JsonBackReference
+    private Produit produit;
+
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getFabricant() {
+		return fabricant;
+	}
+
+	public void setFabricant(String fabricant) {
+		this.fabricant = fabricant;
+	}
+
+	public String getPaysOrigine() {
+		return paysOrigine;
+	}
+
+	public void setPaysOrigine(String paysOrigine) {
+		this.paysOrigine = paysOrigine;
+	}
+
+	public String getComposition() {
+		return composition;
+	}
+
+	public void setComposition(String composition) {
+		this.composition = composition;
+	}
+
+	public String getDosage() {
+		return dosage;
+	}
+
+	public void setDosage(String dosage) {
+		this.dosage = dosage;
+	}
+
+	public String getIndications() {
+		return indications;
+	}
+
+	public void setIndications(String indications) {
+		this.indications = indications;
+	}
+
+	public Produit getProduit() {
+		return produit;
+	}
+
+	public void setProduit(Produit produit) {
+		this.produit = produit;
+	}
+    
+}

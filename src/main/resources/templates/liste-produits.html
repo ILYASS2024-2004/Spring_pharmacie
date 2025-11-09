@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Stock Pharmacie [cite: 3]</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h1 { color: #333; }
+        table { border-collapse: collapse; width: 100%; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+        tr:hover { background-color: #f1f1f1; }
+    </style>
+</head>
+<body>
+    <h1>Liste des Produits de la Pharmacie</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Description</th>
+                <th>Prix</th>
+                <th>Catégorie</th>
+                <th>Fournisseur</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="produit : ${produits}">
+                <td th:text="${produit.id}">1</td>
+                <td th:text="${produit.nom}">Amoxicilline 500mg</td>
+                <td th:text="${produit.description}">Antibiotique</td>
+                <td th:text="${#numbers.formatDecimal(produit.prix, 1, 2)} + ' DH'">45.00 DH</td>
+                <td th:text="${produit.categorie != null} ? ${produit.categorie.nom} : 'N/A'">Antibiotiques</td>
+                <td th:text="${produit.fournisseur != null} ? ${produit.fournisseur.nom} : 'N/A'">PharmaMaroc</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
